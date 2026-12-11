@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="styles.css">
 
     <style>
-        /* Assignment 3 - Theme Button */
         .theme-controls {
             text-align: right;
             padding: 10px 5%;
@@ -24,7 +23,6 @@
             cursor: pointer;
         }
 
-        /* Dark Mode */
         body.dark-mode {
             --ink: #f5f6f1;
             --muted: #c5d0cb;
@@ -74,9 +72,10 @@
         </nav>
     </header>
 
-    <!-- Light and Dark Mode Button -->
     <div class="theme-controls">
-        <button id="theme-button">Switch to Dark Mode</button>
+        <button id="theme-button" aria-label="Switch website color theme">
+            Switch to Dark Mode
+        </button>
     </div>
 
     <main>
@@ -203,24 +202,25 @@
     </footer>
 
     <script>
-        // Assignment 3 - Light and Dark Mode
-
-        // Find the button
         const themeButton = document.getElementById("theme-button");
 
-        // When the button is clicked
-        themeButton.addEventListener("click", function() {
+        // Load the saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            themeButton.textContent = "Switch to Light Mode";
+        }
 
-            // Switch the website colors
+        // Change and save the theme when clicked
+        themeButton.addEventListener("click", function() {
             document.body.classList.toggle("dark-mode");
 
-            // Update the button text
             if (document.body.classList.contains("dark-mode")) {
                 themeButton.textContent = "Switch to Light Mode";
+                localStorage.setItem("theme", "dark");
             } else {
                 themeButton.textContent = "Switch to Dark Mode";
+                localStorage.setItem("theme", "light");
             }
-
         });
     </script>
 </body>
